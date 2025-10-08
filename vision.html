@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEX - 우리의 비전</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <div id="menu-placeholder"></div>
+    <div id="infobar-placeholder"></div>
+
+    <div class="container mt-5 py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                
+                <h1 class="display-5 fw-bold mb-4">우리의 비전과 운영 방식</h1>
+                
+                <p class="lead">조합원은 희귀품을 출자하고 공정 감정을 거쳐 HEX 토큰을 받습니다. ＨＥＸ토큰 가치는 ＰＡＷ와 교환할 수 있으며 조합 현물자산이 보장합니다. ＰＡＷ토큰 가치는 ｏｐＢＮＢ코인이 보장합니다.</p>
+                <p>경매 참여와 서비스 이용은 １ＵＳＤ를 수렴하는 PAW 토큰으로 하고, HEX 보유자는 기여도와 보유량에 따라 PAW를 정기 배당받습니다. 조합 성과가 좋아질수록 HEX 가치가 오릅니다.</p>
+                <p>조합원 가입 조건은 조합정관을 따르되 이사회에서 규약으로 정합니다.</p>
+
+                <hr class="my-5">
+
+                <h2 class="fw-bold mb-3"># 운영 흐름</h2>
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item"><strong>출자/위탁:</strong> 조합원이 희귀품을 조합에 출자 또는 경매 의뢰</li>
+                    <li class="list-group-item"><strong>감정:</strong> 공정하고 투명한 감정 절차 수행 → 감정가 확정</li>
+                    <li class="list-group-item"><strong>HEX 지급:</strong> 감정 결과에 따라 조합토큰 HEX를 조합원에게 발행·지급</li>
+                    <li class="list-group-item"><strong>경매·이용:</strong> 조합원과 고객은 PAW로 경매 참여 및 조합 서비스·시설 이용</li>
+                    <li class="list-group-item"><strong>배당:</strong> HEX 보유자는 PAW를 정기적으로 배당받음 (배당규모 = 기본배당 × 참여도 계수)</li>
+                    <li class="list-group-item"><strong>가치 연동:</strong> HEX의 가치는 조합의 실적(경매 수수료·판매·운영 성과)에 비례해 변동</li>
+                    <li class="list-group-item"><strong>굿즈 한정 판매:</strong> 조합원 전용 굿즈몰에서 조합토큰으로만 판매</li>
+                    <li class="list-group-item"><strong>연대:</strong> 원활한 사업 수행을 위해 재단 등 관련 조직과 협력·연합·제휴 가능</li>
+                </ol>
+
+                <hr class="my-5">
+
+                <h2 class="fw-bold mb-3"># 토큰 역할</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header fw-bold">HEX</div>
+                            <div class="card-body">
+                                <p class="card-text">조합토큰(지분·배당·자격·거버넌스 성격)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header fw-bold">PAW</div>
+                            <div class="card-body">
+                                <p class="card-text">결제·경매 참여·서비스 이용 토큰, 배당 지급 단위 (BNB코인과 교환)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="fw-bold mb-3"># 핵심 원칙</h2>
+                <p class="fs-5">공정 감정 · 온체인 투명성 · 참여 보상 · 조합원 혜택 · 지속 가능한 생태계 구축</p>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark">
+        <div class="container">
+         <a class="navbar-brand" href="index.html"><img src="images/hexlogo.png" alt="HeritageX Logo" style="height: 30px;">Copyright © HeritageX</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="src/topinfo.js"></script>
+    <script>
+        // Dynamically load navigation and infobar
+        document.addEventListener('DOMContentLoaded', () => {
+          fetch('index.html')
+            .then(r => r.text())
+            .then(html => { 
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const nav = doc.querySelector('nav');
+                const infobar = doc.querySelector('.metrics-bar');
+                document.getElementById('menu-placeholder').appendChild(nav);
+                document.getElementById('infobar-placeholder').appendChild(infobar);
+             })
+            .catch(err => console.error('Error loading navigation:', err));
+        });
+    </script>
+</body>
+</html>

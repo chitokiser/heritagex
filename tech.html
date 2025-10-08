@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEX - 핵심 기술</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <div id="menu-placeholder"></div>
+    <div id="infobar-placeholder"></div>
+
+    <div class="container mt-5 py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+
+                <h1 class="display-5 fw-bold mb-4">핵심 기술 및 알고리즘</h1>
+
+                <!-- Section: 토큰·재무 설계 -->
+                <h2 class="fw-bold mt-5 mb-3"># 토큰·재무 설계</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>PAW 1USD 수렴 장치:</strong> 금고에 BNB준비금 ｏｐＢＮＢ체인 오라클가로 교환</li>
+                    <li class="list-group-item"><strong>HEX 가치 산식 공개:</strong> HEX 가치 = 금고 ＰＡＷ잔고 ／ ＨＥＸ시장 유통량 ＋ 소유자산 감정가</li>
+                    <li class="list-group-item"><strong>배당 공식 명문화:</strong><br>
+                        - 배당풀 = 경매수수료＋ＨＥＸ토큰 판매 금액<br>
+                        - 분배공식（주１회） = ＨＥＸ보유량 × ＨＥＸ시세＊유저레벨／２０００
+                    </li>
+                    <li class="list-group-item"><strong>스테이킹·락업 인센티브:</strong> 프리세일 할인 부여</li>
+                </ul>
+
+                <!-- Section: 경매·마켓 운영 -->
+                <h2 class="fw-bold mt-5 mb-3"># 경매·마켓 운영</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>안티 스나이핑 규칙:</strong> 마감 5분 내 입찰 발생 시 3분 연장</li>
+                    <li class="list-group-item"><strong>커스터디 에스크로:</strong> 낙찰가 입금·검수 완료까지 PAW 에스크로 보관, 분쟁 시 중재 프로세스 가동</li>
+                </ul>
+
+                <!-- Section: 감정·품질 보증 -->
+                <h2 class="fw-bold mt-5 mb-3"># 감정·품질 보증</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>디지털 트윈 NFT:</strong> 감정서 해시, 촬영·현미 이미지, 시료분석 결과를 NFT 메타데이터로 영구기록. 실물 이동 시 체인상 소유권 이동과 동기화.</li>
+                    <li class="list-group-item"><strong>물류·보관:</strong> NFC/QR 봉인, 고해상도 지문패턴(유약 크랙·기형)과 매칭, 입출고 로그 온체인 기록.</li>
+                    <li class="list-group-item"><strong>감정가 스테이킹:</strong> 감정사가 HEX를 스테이킹하고 오판·허위시 슬래싱. 평판 점수로 배정 우선권.</li>
+                    <li class="list-group-item"><strong>낙찰가 ８０‰ 환불 보증:</strong> 낙찰 희귀품이 가짜인 경우 무조건 환불. 환불 재원은 판매자 보증금→플랫폼 보증기금→감정사 스테이킹 순으로 충당.</li>
+                </ul>
+
+                <!-- Section: 안전장치 구조 -->
+                <h3 class="fw-bold mt-4 mb-3"># 6중 안전장치 구조</h3>
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item"><strong>사전 검수·보관:</strong> 입고 즉시 CustodyVault에 등록, 봉인코드·고해상도 사진·감정서 해시를 TwinNFT 메타데이터로 기록.</li>
+                    <li class="list-group-item"><strong>이중 감정:</strong> AppraisalRegistry에 감정가·재질·연대를 기록하고, 고가품은 교차감정(2인) 의무.</li>
+                    <li class="list-group-item"><strong>판매자 보증금:</strong> 낙찰가 １０% 예치(가짜 확정 시 우선 충당)</li>
+                    <li class="list-group-item"><strong>결제 에스크로:</strong> 낙찰가와 수수료는 Escrow에 잠금. 수취확정(검수완료) 또는 검수기간 만료 전에는 풀지 않음.</li>
+                    <li class="list-group-item"><strong>플랫폼 보증기금:</strong> 낙찰 수수료 일부를 적립. 보증금으로 부족할 때 사용.</li>
+                    <li class="list-group-item"><strong>감정사 스테이킹·슬래싱:</strong> 감정사는 HEX를 담보로 스테이킹. 오판 확정 시 일부 삭감(슬래싱) 및 자격 페널티.</li>
+                </ol>
+
+                <!-- Section: 거버넌스·컴플라이언스 -->
+                <h2 class="fw-bold mt-5 mb-3"># 거버넌스·컴플라이언스</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>이사회 다중서명 금고:</strong> 고가 자산 처분·준비금 이동은 멀티시그 승인.</li>
+                    <li class="list-group-item"><strong>제안·투표 모듈:</strong> 금리(배당율)·수수료·화이트리스트 변경은 HEX 거버넌스 제안→쿼럼·정족수 충족 시 실행.</li>
+                    <li class="list-group-item"><strong>리스크·법률 가이드:</strong> 문화재 반출입·저작권·원산지·세관 체크리스트 표준화, 제출서류 템플릿 제공. 분기 외부감사(자산·스마트컨트랙트) 리포트 공개.</li>
+                </ul>
+
+                <!-- Section: 회원 제도·기여도 설계 -->
+                <h2 class="fw-bold mt-5 mb-3"># 회원 제도·기여도 설계</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>등급제:</strong> 브론즈~플래티넘. HEX 보유·락업·경매 참여·콘텐츠 홍보 미션으로 포인트 상승, 수수료 할인·얼리액세스 제공.</li>
+                    <li class="list-group-item"><strong>큐레이션 마이닝:</strong> 출품작 검토·가치평가 투표에 참여하면 소량 PAW/HEX 보상, 허위·스팸은 감점.</li>
+                    <li class="list-group-item"><strong>추천 리베이트:</strong> 신규 조합원 유치 시 단계별 PAW 보상, 단 남용 방지 캡과 KYC 필수.</li>
+                </ul>
+
+                <!-- Section: 굿즈·IP 수익화 -->
+                <h2 class="fw-bold mt-5 mb-3"># 굿즈·IP 수익화</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>로열티 자동 분배:</strong> 굿즈 매출의 일부%를 관련 작품 NFT 홀더·창작자·금고에 자동 분배.</li>
+                    <li class="list-group-item"><strong>한정판 드롭:</strong> 일정량의 ＨＥＸ소유자 우선 배정: 전시 오픈과 연동된 시리얼 굿즈 드롭(사전 스테이킹 조건), 실물+디지털 번들 판매.</li>
+                </ul>
+
+                <!-- Section: 데이터·투명성 -->
+                <h2 class="fw-bold mt-5 mb-3"># 데이터·투명성</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>실시간 KPI 보드:</strong> 경매 총거래액, 낙찰률, 평균 낙찰가, 준비금, PAW 유통/소각, HEX NAV, 분기 배당 내역.</li>
+                    <li class="list-group-item"><strong>오라클 이중화:</strong> 가격 피드 2종 이상과 수동 안전 스위치(시장 급변 시 일시 정지).</li>
+                </ul>
+
+                <!-- Section: 보험·보호 장치 -->
+                <h2 class="fw-bold mt-5 mb-3"># 보험·보호 장치</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>보관 보험:</strong> 금고·전시 리스크 커버(도난·파손). 청구 절차를 온체인 영수증과 연계.</li>
+                    <li class="list-group-item"><strong>페그 비상계획:</strong> ＨＥＸ 0.０１ＵＳＤ 이하 하락 방지 함수 작동 시스템.</li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark">
+        <div class="container">
+         <a class="navbar-brand" href="index.html"><img src="images/hexlogo.png" alt="HeritageX Logo" style="height: 30px;">Copyright © HeritageX</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="src/topinfo.js"></script>
+    <script>
+        // Dynamically load navigation and infobar
+        document.addEventListener('DOMContentLoaded', () => {
+          fetch('index.html')
+            .then(r => r.text())
+            .then(html => { 
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const nav = doc.querySelector('nav');
+                const infobar = doc.querySelector('.metrics-bar');
+                document.getElementById('menu-placeholder').appendChild(nav);
+                document.getElementById('infobar-placeholder').appendChild(infobar);
+             })
+            .catch(err => console.error('Error loading navigation:', err));
+        });
+    </script>
+</body>
+</html>

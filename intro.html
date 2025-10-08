@@ -1,0 +1,274 @@
+
+ <!-- intro.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HEX 조합소개</title>
+
+  <!-- CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- 인포바가 각 페이지에서 동일하게 보이도록 기본 스타일(안전용) -->
+  <style>
+    .metrics-bar{background:linear-gradient(90deg,#0d1117 0%,#1c2331 100%);color:#eaecef;border-bottom:1px solid rgba(255,255,255,.08)}
+    .metrics-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);font-size:.92rem;line-height:1;white-space:nowrap}
+    .metrics-label{opacity:.8}
+    .navbar{background:#0d1117}.navbar-brand img{margin-right:.5rem}
+  </style>
+</head>
+<body>
+
+  <!-- nav / infobar는 include.js가 index.html에서 복제해 주입합니다 -->
+
+  <main class="container mt-5">
+    <div class="p-5 mb-4 bg-light rounded-3">
+      <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">HEX 조합에 오신 것을 환영합니다</h1>
+        <p class="col-md-8 fs-4">이곳은 HEX 프로젝트의 소개 페이지입니다. 프로젝트의 목표, 비전, 그리고 주요 알고니즘에 대해 설명합니다.</p>
+        <a href="item.html" class="btn btn-primary btn-lg" type="button">자산 목록 보러가기</a>
+      </div>
+    </div>
+
+    <!-- Authenticity Section -->
+    <section class="py-5 text-center container">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1 class="fw-light">진품의 가치, HEX가 보증합니다</h1>
+          <p class="lead text-muted">저희 HEX는 최고의 감정사 팀과 함께 모든 자산의 가치를 정확하게 평가하고 진품임을 보증합니다. 투명하고 신뢰할 수 있는 거래를 통해 여러분의 소중한 자산을 안전하게 지켜드리겠습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poster Carousel -->
+    <div id="posterCarousel" class="carousel slide shadow-lg mb-5" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+        <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="7" aria-label="Slide 8"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="images/poster/001.png" class="d-block w-100" alt="Poster Image 1"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/002.png" class="d-block w-100" alt="Poster Image 2"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/003.png" class="d-block w-100" alt="Poster Image 3"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/004.png" class="d-block w-100" alt="Poster Image 4"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/005.png" class="d-block w-100" alt="Poster Image 5"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/006.png" class="d-block w-100" alt="Poster Image 6"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/007.png" class="d-block w-100" alt="Poster Image 7"/>
+        </div>
+        <div class="carousel-item">
+          <img src="images/poster/009.png" class="d-block w-100" alt="Poster Image 9"/>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#posterCarousel" data-bs-slide="prev" aria-label="이전">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#posterCarousel" data-bs-slide="next" aria-label="다음">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="row align-items-md-stretch">
+      <div class="col-md-6">
+        <div class="h-100 p-5 text-white bg-dark rounded-3">
+          <h2>우리의 비전</h2>
+          <p>조합원은 희귀품을 출자하고 공정 감정을 거쳐 HEX 토큰을 받습니다. 조합의 성과가 좋아질수록 HEX의 가치는 오릅니다.</p>
+          <a href="vision.html" class="btn btn-outline-light" type="button">더 알아보기</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="h-100 p-5 bg-light border rounded-3">
+          <h2>핵심 기술</h2>
+          <p>HEX의 가치를 보증하고 투명한 거래를 지원하는 토크노믹스, 경매 운영, 품질 보증 시스템에 대해 알아보세요.</p>
+          <a href="tech.html" class="btn btn-outline-secondary" type="button">더 알아보기</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appraiser Section -->
+    <div class="row text-center mt-5">
+      <h2 class="mb-4">전문 감정사 소개</h2>
+
+      <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow h-100" style="cursor:pointer" data-bs-toggle="modal" data-bs-target="#yang-baogang-modal">
+          <img src="images/man/양보강.png" class="card-img-top" alt="양보강"/>
+          <div class="card-body text-center">
+            <h5 class="card-title mb-0">양보강</h5>
+            <div class="card-text text-black-50">수석 감정사</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow h-100" style="cursor:pointer" data-bs-toggle="modal" data-bs-target="#wang-guobing-modal">
+          <img src="images/man/왕국병.png" class="card-img-top" alt="왕국병"/>
+          <div class="card-body text-center">
+            <h5 class="card-title mb-0">왕국병</h5>
+            <div class="card-text text-black-50">고미술품 전문 감정사</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow h-100" style="cursor:pointer" data-bs-toggle="modal" data-bs-target="#wang-shuguang-modal">
+          <img src="images/man/왕서광.png" class="card-img-top" alt="왕서광"/>
+          <div class="card-body text-center">
+            <h5 class="card-title mb-0">왕서광</h5>
+            <div class="card-text text-black-50">도자기 전문 감정사</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="yang-baogang-modal" tabindex="-1" aria-labelledby="yangBaogangModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="yangBaogangModalLabel">양보강 (杨宝刚) 약력</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" style="text-align:left">
+            <ul>
+              <li>골동·도자기 감정가</li>
+              <li>공개 감정회, 전시·박람회, 강연 활동 다수</li>
+              <li>방송·신문·매체 출연 및 해설 경력</li>
+              <li>경매사/갤러리 자문</li>
+            </ul>
+            <hr>
+            <h6>중국어 표기 및 확인된 단서</h6>
+            <p>양보강은 중국어로 ‘杨宝刚(楊寶剛)’ 표기가 널리 쓰입니다. 옥기/보석·골동 분야에서 인터뷰·기사에 자주 등장합니다.</p>
+            <hr>
+            <h6>저서</h6>
+            <p>(사진상 일부 제목 표기, 상세 서지 미확인)</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="wang-guobing-modal" tabindex="-1" aria-labelledby="wangGuobingModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="wangGuobingModalLabel">왕국병 (王国丙) 약력</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" style="text-align:left">
+            <h6>경력</h6>
+            <ul>
+              <li>중국 고대 도자기 감정의 대가</li>
+              <li>중국 문물학회 회원</li>
+              <li>중국 칭화대학교 청미(清美) 예술품 감정·평가 연구회 이사</li>
+              <li>중국 서예가 협회 회원</li>
+              <li>대만 중화문화자산보존과학학회 부장위원</li>
+              <li>국제 고급보석·골동품 등록 감정사, 중국 등록 예술품 감정사·평가사</li>
+              <li>중국 골동품·예술품 소장 감정연구회 부회장, 전문가팀 팀장</li>
+              <li>심천시 도시투자경매유한회사 예술 총감독, 전문가팀 팀장</li>
+              <li>해남성 문물연구회 부회장</li>
+              <li>칭화대학 골동품 감정·평가 연구회 회원</li>
+            </ul>
+            <hr>
+            <h6>활동</h6>
+            <p>말레이시아, 인도네시아, 싱가포르, 한국, 대만, 홍콩 초청 강연·교류 감정 다수</p>
+            <hr>
+            <h6>주요 저서</h6>
+            <ul>
+              <li>고대 도자기 감정 구결</li>
+              <li>감정 비결: 원나라·명나라·청나라 청화자기</li>
+              <li>원나라·명나라·청나라 채색 도자기의 감정 비결</li>
+              <li>감정 비결 시리즈 총서</li>
+              <li>고대 도자기 감정 비결</li>
+              <li>원·명·청 청화자기</li>
+              <li>중국 고대 도자기</li>
+              <li>원·명·청 도자기 감정 구결</li>
+              <li>고대 도자기 감정 구결</li>
+              <li>법랑채 도자기</li>
+            </ul>
+            <hr>
+            <h6>온라인 프로필 요약 (공개 출처 기반)</h6>
+            <p>고대 도자기 감정가, 중국 문물학회 회원으로 소개. 일부 자료에서 1943년생, 과학적 분석을 접목한 감정 방법(코발트·고령토 곡선 등)을 강조합니다.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="wang-shuguang-modal" tabindex="-1" aria-labelledby="wangShuguangModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="wangShuguangModalLabel">왕서광 약력</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" style="text-align:left">
+            <ul>
+              <li>중국 도자기 연구·감정 전문가</li>
+              <li>현장 조사와 자료 수집을 바탕으로 명·청대 중심의 고도자 감정 수행</li>
+              <li>기형·문양·관지(款識) 판독과 소성·유약 특성 분석에 특화</li>
+              <li>국내외 강연 및 현장 감정 활동 다수</li>
+              <li>자문 경력: 박물관·경매/전시 관련 기관 자문 다수</li>
+            </ul>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-5 bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/hexlogo.png" alt="HeritageX Logo" style="height:30px;">CopyWriter HeritageX
+      </a>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- 공용 include: index의 nav + metrics-bar를 주입 (반드시 topinfo.js보다 먼저) -->
+  <script src="src/include.js"></script>
+
+  <!-- 인포바 데이터 채우기 -->
+  <script src="src/topinfo.js"></script>
+
+  <script>
+    // 현재 페이지 경로 기준으로 네비게이션 active 처리
+    window.addEventListener('hx:infobar-ready', () => {
+      const here = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('nav .navbar-nav .nav-link').forEach(a => {
+        const href = a.getAttribute('href');
+        a.classList.toggle('active', href === here);
+      });
+    });
+  </script>
+</body>
+</html>

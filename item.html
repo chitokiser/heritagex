@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재단소유자산</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- 인포바가 각 페이지에서 동일하게 보이도록 기본 스타일(안전용) -->
+  <style>
+    .metrics-bar{background:linear-gradient(90deg,#0d1117 0%,#1c2331 100%);color:#eaecef;border-bottom:1px solid rgba(255,255,255,.08)}
+    .metrics-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);font-size:.92rem;line-height:1;white-space:nowrap}
+    .metrics-label{opacity:.8}
+    .navbar{background:#0d1117}.navbar-brand img{margin-right:.5rem}
+  </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <div id="menu-placeholder"></div>
+    <div id="infobar-placeholder"></div>
+
+    <div class="container mt-5">
+        <h2 class="mb-4">재단소유자산</h2>
+        <div id="item-list" class="row row-cols-1 row-cols-md-3 g-4">
+            <!-- Items will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark">
+        <div class="container">
+         <a class="navbar-brand" href="index.html"><img src="images/hexlogo.png" alt="HeritageX Logo" style="height: 30px;">CopyWriter HeritageX</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="src/topinfo.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          // Load navigation
+          fetch('index.html')
+            .then(r => r.text())
+            .then(html => { 
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const nav = doc.querySelector('nav');
+                const infobar = doc.querySelector('.metrics-bar');
+                document.getElementById('menu-placeholder').appendChild(nav);
+                document.getElementById('infobar-placeholder').appendChild(infobar);
+             })
+            .catch(err => console.error('Error loading navigation:', err));
+    
+          // Firebase is initialized in firebase.js
+          const database = firebase.database();
+          const itemList = document.getElementById('item-list');
+          // Query for items with status 'owned'
+          const itemsRef = database.ref('items').orderByChild('status').equalTo('owned');
+
+          itemsRef.on('value', (snapshot) => {
+              const items = snapshot.val();
+              itemList.innerHTML = ''; // Clear existing items
+
+              if (!items) {
+                  itemList.innerHTML = '<p>등록된 아이템이 없습니다.</p>';
+                  return;
+              }
+
+              Object.keys(items).forEach(key => {
+                  const item = items[key];
+                  const card = `
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="${item.imageUrl}" class="card-img-top" alt="${item.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${item.name}</h5>
+                                <p class="card-text">No. ${item.id.substring(0, 6)}...</p>
+                                <p class="card-text"><strong>감정 가격:</strong> ${item.price}</p>
+                                <p class="card-text">${item.summary}</p>
+                                <a href="item_detail.html?id=${item.id}" class="btn btn-primary">상세 보기</a>
+                            </div>
+                        </div>
+                    </div>
+                  `;
+                  itemList.innerHTML += card;
+              });
+          });
+        });
+    </script>
+</body>
+</html>

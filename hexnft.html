@@ -1,0 +1,327 @@
+<!-- hexnft.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HEX NFT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    .metrics-bar{background:linear-gradient(90deg,#0d1117 0%,#1c2331 100%);color:#eaecef;border-bottom:1px solid rgba(255,255,255,.08)}
+    .metrics-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);font-size:.92rem;line-height:1;white-space:nowrap}
+    .metrics-label{opacity:.8}
+    .navbar{background:#0d1117}.navbar-brand img{margin-right:.5rem}
+
+    body{background:#0d1117;color:#eaecef}
+    .nft-card{background:rgba(17,24,39,.85);border:1px solid rgba(255,255,255,.12)}
+    .nft-card .card-img-top{object-fit:cover;height:320px;background:#0b1220}
+    .chip{display:inline-block;font-size:.8rem;padding:.2rem .5rem;border:1px solid rgba(255,255,255,.18);border-radius:9999px;background:rgba(255,255,255,.07)}
+    .muted{color:#cbd5e1!important}
+
+    /* 텍스트 화이트 오버라이드 */
+    html, body { color:#fff; }
+    .nft-card, .nft-card * { color:#fff !important; }
+    .card, .card * { color:#fff !important; }
+    .modal-content, .modal-content * { color:#fff !important; }
+    header, main, footer, header *, main *, footer * { color:#fff !important; }
+    a, a:visited { color:#fff; } a:hover { color:#e6e6e6; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation (index.html 동일) -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/hexlogo.png" alt="HeritageX Logo" style="height:36px"/>
+        <span class="ms-1">HeritageX</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">홈</a></li>
+          <li class="nav-item"><a class="nav-link" href="intro.html">소개</a></li>
+          <li class="nav-item"><a class="nav-link" href="mypage.html">마이페이지</a></li>
+          <li class="nav-item"><a class="nav-link" href="item.html">소유자산</a></li>
+          <li class="nav-item"><a class="nav-link" href="auction_prep.html">경매준비</a></li>
+          <li class="nav-item active"><a class="nav-link" href="hexnft.html">HEX굿즈몰</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">토큰거래소</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pawex.html">PAW토큰거래소</a></li>
+              <li><a class="dropdown-item" href="hexex.html">HEX토큰거래소</a></li>
+              <li><a class="dropdown-item" href="hexnft.html">저작권거래소</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">토큰추가</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#" onclick="addTokenPAW()">PAW토큰추가</a></li>
+              <li><a class="dropdown-item" href="#" onclick="addTokenHEX()">HEX토큰추가</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 인포바 -->
+  <div class="metrics-bar pt-2 pb-2" style="margin-top:56px;">
+    <div class="container d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+      <span class="metrics-badge"><span class="metrics-label">opBNB</span><span id="info-bnbusd">-</span><span class="metrics-label">USD</span></span>
+      <span class="metrics-badge"><span class="metrics-label">HEX</span><span id="info-hexusd">-</span><span class="metrics-label">PAW</span></span>
+      <span class="metrics-badge"><span class="metrics-label">Holders</span><span id="info-holders">-</span></span>
+      <span class="metrics-badge"><span class="metrics-label">TVL</span><span id="info-bankbnb">-</span><span class="metrics-label">opBNB</span></span>
+    </div>
+  </div>
+
+  <!-- 헤더 -->
+  <header class="container py-4">
+    <h1 class="h3 mb-2">HEX 저작권 거래소</h1>
+    <p class="muted mb-0">저작권을 소유하면 굿즈 판매 수익과 미디어 유통 수익을 자동으로 받을 수 있습니다.</p>
+  </header>
+
+  <!-- 툴바 -->
+  <section class="container pb-2">
+    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-success btn-sm" id="btnConnect">지갑 연결</button>
+        <button class="btn btn-outline-light btn-sm" id="btnReload">새로고침</button>
+      </div>
+      <div class="small muted">
+        총 등록 nid: <span id="totalNid">-</span> · 표시: <span id="shownCount">-</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 그리드 -->
+  <main class="container pb-5">
+    <div id="nft-grid" class="row g-3"></div>
+    <div id="nft-empty" class="text-center py-5 d-none"><div class="muted">표시할 NFT가 없습니다.</div></div>
+    <div id="nft-loading" class="text-center py-5"><div class="spinner-border"></div><div class="mt-2 muted">불러오는 중…</div></div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="py-5 bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/hexlogo.png" alt="HeritageX Logo" style="height:30px;">
+        Copyright © HeritageX
+      </a>
+    </div>
+  </footer>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <!-- (index와 동일) 공용 include/인포바 -->
+  <script src="firebase.js"></script>
+  <script src="src/include.js"></script>
+  <script src="src/topinfo.js"></script>
+
+  <script>
+    // ===== 주소/ABI =====
+    const HEXNFT_ADDR = "0x0C680bc69857a45b04a31c59Fe8568BB6B6a11D9";
+    const PAW_ADDR    = "0xCC1ce312b7A7C4A78ffBf51F8fc0e087C1D4c72f";
+
+    const HEXNFT_ABI = [
+      "function nid() view returns (uint256)",
+      "function nfts(uint256) view returns (uint256,string,uint256,uint256,uint256,address,bool)",
+      "function buyNft(uint)","function sellNft(uint)","function withdraw(uint)",
+      "function tradeOn(uint)","function tradeOff(uint)","function priceSet(uint,uint)"
+    ];
+    const ERC20_ABI = [
+      "function allowance(address owner,address spender) view returns (uint256)",
+      "function approve(address spender,uint256) returns (bool)"
+    ];
+
+    // ===== provider/contracts =====
+    const readProvider = new ethers.providers.JsonRpcProvider("https://opbnb-mainnet-rpc.bnbchain.org");
+    const nftRead  = new ethers.Contract(HEXNFT_ADDR, HEXNFT_ABI, readProvider);
+    const pawRead  = new ethers.Contract(PAW_ADDR,     ERC20_ABI,  readProvider);
+
+    let userProvider, signer, user, nftWrite, pawWrite;
+
+    async function ensureWallet(){
+      if(!window.ethereum){ alert("Metamask 설치 필요"); throw new Error("no wallet"); }
+      await window.ethereum.request({ method:"wallet_addEthereumChain", params:[{ chainId:"0xCC", rpcUrls:["https://opbnb-mainnet-rpc.bnbchain.org"], chainName:"opBNB", nativeCurrency:{name:"BNB",symbol:"BNB",decimals:18}, blockExplorerUrls:["https://opbnbscan.com"] }] });
+      userProvider = new ethers.providers.Web3Provider(window.ethereum,"any");
+      await userProvider.send("eth_requestAccounts",[]);
+      signer = userProvider.getSigner();
+      user = await signer.getAddress();
+      nftWrite = new ethers.Contract(HEXNFT_ADDR, HEXNFT_ABI, signer);
+      pawWrite = new ethers.Contract(PAW_ADDR,     ERC20_ABI,  signer);
+    }
+
+    // ===== utils =====
+    function imgSrcBy(id){ return `images/nft/${id}.png`; }
+    function fmtPAW(wei){ try{ return (Number(wei)/1e18).toFixed(6); }catch{ return String(wei); } }
+    function parsePawToWei(s){ return ethers.utils.parseUnits(String(s??"").trim(),18); }
+    function setShown(total,shown){ document.getElementById("totalNid").textContent=String(total); document.getElementById("shownCount").textContent=String(shown); }
+    function showLoading(on){ document.getElementById("nft-loading").classList.toggle("d-none",!on); }
+    function showEmpty(on){ document.getElementById("nft-empty").classList.toggle("d-none",!on); }
+    function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+    function handleError(e){ let raw=e?.data?.message||e?.error?.message||e?.message||""; if(raw.includes("execution reverted:")) raw=raw.split("execution reverted:")[1]; const m=raw.match(/"([^"]+)"/); alert((m&&m[1])||raw.split("(")[0].trim()||"알 수 없는 오류"); console.error(e); }
+
+    // ===== per-card priceSet 버튼 핸들러 =====
+    async function onPriceSet(nid, owner, currentPriceWei){
+      try{
+        if(!signer) await ensureWallet();
+        if(!user){ throw new Error("지갑을 먼저 연결하세요."); }
+        if(owner && user.toLowerCase() !== owner.toLowerCase()){
+          throw new Error("소유자만 가격을 변경할 수 있습니다.");
+        }
+        const cur = ethers.utils.formatUnits(currentPriceWei, 18);
+        const val = prompt(`새 가격(PAW)을 입력하세요.\n현재가격: ${cur} PAW`, cur);
+        if(val === null) return; // 취소
+        const wei = parsePawToWei(val);
+        const tx = await nftWrite.priceSet(nid, wei);
+        await tx.wait();
+        alert("가격 변경 완료");
+        await loadNFTs();
+      }catch(e){ handleError(e); }
+    }
+
+    // ===== list render =====
+    async function loadNFTs(){
+      showLoading(true); showEmpty(false); setShown("-", "-");
+      const grid = document.getElementById("nft-grid"); grid.innerHTML="";
+      let maxId=0, shown=0;
+      try{ maxId = await nftRead.nid(); }catch(e){ handleError(e); showLoading(false); return; }
+
+      for(let i=0;i<Number(maxId);i++){
+        try{
+          const [id, name, price, depo, total, owner, trade] = await nftRead.nfts(i);
+          if(!name || owner==="0x0000000000000000000000000000000000000000") continue;
+
+          const col  = el("div","col-12 col-sm-6 col-md-4 col-lg-3");
+          const card = el("div","card nft-card h-100");
+
+          const img = el("img","card-img-top");
+          img.src=imgSrcBy(id.toString());
+          img.alt=name;
+          img.onerror=()=>{img.src="images/nft/placeholder.png";};
+
+          const body = el("div","card-body");
+          body.appendChild(el("h6","card-title mb-2",name));
+          const list = el("ul","list-unstyled small mb-3");
+          list.appendChild(el("li","",`nid: ${id}`));
+          list.appendChild(el("li","",`price: ${fmtPAW(price)} PAW`));
+          list.appendChild(el("li","muted",`owner: ${owner.slice(0,6)}…${owner.slice(-4)}`));
+          list.appendChild(el("li","muted",`depo: ${fmtPAW(depo)} · total: ${fmtPAW(total)}`));
+          body.appendChild(list);
+
+          const footer = el("div","card-footer d-flex justify-content-between align-items-center");
+          footer.appendChild(el("span","chip",trade?"trade:on":"trade:off"));
+          const btnGrp = el("div","d-flex gap-2");
+
+          // 관리 / 구매
+          const bManage = el("button","btn btn-outline-light btn-sm","관리");
+          const bBuy    = el("button","btn btn-success btn-sm","구매");
+          bManage.addEventListener("click", ()=> openModal(Number(id))); // (기존 모달 기능 유지)
+          bBuy.addEventListener("click",    ()=> openModal(Number(id), true));
+
+          // ★ 가격변경(= priceSet) 버튼 추가
+          const bPrice  = el("button","btn btn-warning btn-sm","가격변경");
+          bPrice.addEventListener("click", ()=> onPriceSet(Number(id), owner, price));
+
+          btnGrp.appendChild(bManage);
+          btnGrp.appendChild(bBuy);
+          btnGrp.appendChild(bPrice);      // ← 추가된 버튼
+          footer.appendChild(btnGrp);
+
+          card.appendChild(img); card.appendChild(body); card.appendChild(footer);
+          col.appendChild(card); grid.appendChild(col);
+          shown++;
+        }catch(e){ console.warn(e); }
+      }
+      setShown(Number(maxId), shown); showLoading(false); if(shown===0) showEmpty(true);
+    }
+
+    // ===== (선택) 기존 모달: 관리/구매 툴 유지 =====
+    const modalHtml = `
+      <div class="modal fade" id="nftModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h5 class="modal-title" id="mTitle">NFT</h5>
+              <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div id="mInfo" class="small muted mb-3">-</div>
+              <div id="ownerTools" class="d-none">
+                <div class="border rounded p-2 mb-2">
+                  <div class="form-text text-muted mb-1">가격 변경 (PAW)</div>
+                  <div class="input-group">
+                    <input id="mPrice" class="form-control" placeholder="예: 123.45"/>
+                    <button class="btn btn-outline-warning" id="btnPriceSet">가격반영</button>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-outline-light" id="btnTradeOn">tradeOn</button>
+                  <button class="btn btn-outline-light" id="btnTradeOff">tradeOff</button>
+                  <button class="btn btn-outline-light" id="btnSell">sellNft</button>
+                  <button class="btn btn-outline-success" id="btnWithdraw">withdraw(배당출금)</button>
+                </div>
+              </div>
+              <div id="buyerTools" class="d-none mt-2">
+                <button class="btn btn-success w-100" id="btnBuy">구매(buyNft)</button>
+                <div class="form-text text-muted mt-2">※ 필요 시 approve 자동 실행</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    document.body.insertAdjacentHTML("beforeend", modalHtml);
+    const modalEl = document.getElementById("nftModal");
+    const modal = new bootstrap.Modal(modalEl);
+    let currentId=null, currentData=null;
+
+    async function openModal(id, buyerShortcut=false){
+      currentId = id;
+      const it = await nftRead.nfts(id);
+      currentData = { id: it[0].toNumber(), name: it[1], price: it[2], depo: it[3], total: it[4], owner: it[5], trade: it[6] };
+      document.getElementById("mTitle").textContent = `${currentData.name} (#${id})`;
+      document.getElementById("mInfo").textContent  = `price ${fmtPAW(currentData.price)} PAW · owner ${currentData.owner.slice(0,6)}…${currentData.owner.slice(-4)} · ${currentData.trade?"trade:on":"trade:off"}`;
+      const isOwner = (user && currentData.owner && user.toLowerCase()===currentData.owner.toLowerCase());
+      document.getElementById("ownerTools").classList.toggle("d-none", !isOwner);
+      document.getElementById("buyerTools").classList.toggle("d-none",  isOwner || !currentData.trade);
+      document.getElementById("mPrice").value = ethers.utils.formatUnits(currentData.price,18);
+      wireModalButtons();
+      modal.show();
+      if(buyerShortcut) document.getElementById("btnBuy").focus();
+    }
+
+    function wireModalButtons(){
+      const rebound = (id, fn)=>{ const old=document.getElementById(id), neu=old.cloneNode(true); old.parentNode.replaceChild(neu, old); neu.addEventListener("click", fn); };
+      rebound("btnPriceSet", async ()=>{ try{
+        if(!signer) await ensureWallet();
+        const newWei = parsePawToWei(document.getElementById("mPrice").value);
+        const tx = await nftWrite.priceSet(currentId, newWei);
+        await tx.wait(); alert("가격 변경 완료"); await loadNFTs(); modal.hide();
+      }catch(e){ handleError(e); }});
+      rebound("btnTradeOn",  async ()=>{ try{ if(!signer) await ensureWallet(); const tx=await nftWrite.tradeOn(currentId);  await tx.wait(); alert("trade:on 완료");  await loadNFTs(); modal.hide(); }catch(e){ handleError(e);} });
+      rebound("btnTradeOff", async ()=>{ try{ if(!signer) await ensureWallet(); const tx=await nftWrite.tradeOff(currentId); await tx.wait(); alert("trade:off 완료"); await loadNFTs(); modal.hide(); }catch(e){ handleError(e);} });
+      rebound("btnSell",     async ()=>{ try{ if(!signer) await ensureWallet(); const tx=await nftWrite.sellNft(currentId);  await tx.wait(); alert("sellNft 완료");   await loadNFTs(); modal.hide(); }catch(e){ handleError(e);} });
+      rebound("btnWithdraw", async ()=>{ try{ if(!signer) await ensureWallet(); const tx=await nftWrite.withdraw(currentId); await tx.wait(); alert("withdraw 완료"); await loadNFTs(); modal.hide(); }catch(e){ handleError(e);} });
+      rebound("btnBuy",      async ()=>{ try{
+        if(!signer) await ensureWallet();
+        const allowance = await pawRead.allowance(user, HEXNFT_ADDR);
+        if(allowance.lt(currentData.price)){ const tx1=await pawWrite.approve(HEXNFT_ADDR, currentData.price); await tx1.wait(); }
+        const tx2 = await nftWrite.buyNft(currentId); await tx2.wait();
+        alert("구매 완료"); await loadNFTs(); modal.hide();
+      }catch(e){ handleError(e);} });
+    }
+
+    // 바인딩
+    document.getElementById("btnConnect").addEventListener("click", ensureWallet);
+    document.getElementById("btnReload").addEventListener("click", loadNFTs);
+    loadNFTs();
+  </script>
+</body>
+</html>

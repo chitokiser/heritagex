@@ -1,0 +1,288 @@
+<!-- hexex.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="PAW DAO · HEX Exchange"/>
+  <meta name="author" content="PAW DAO"/>
+  <link rel="shortcut icon" href="../images/logo.png"/>
+  <title>HEX Exchange</title>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.2.0/ethers.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- 안전용 공통 스타일 -->
+  <style>
+    :root{
+      --bg:#0d1117;--bg-soft:#111827;--panel:#0f172a;--text:#e5e7eb;--muted:#a3a3a3;--accent:#22c55e;
+    }
+    body{background:var(--bg);color:var(--text)}
+    .container-narrow{max-width:980px;margin:0 auto;padding:16px}
+    .glass-card{background:rgba(17,24,39,.6);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+    .card-header{background:linear-gradient(90deg,#0d1117,#1c2331);border-bottom:1px solid rgba(255,255,255,.08)}
+    .small-text{color:var(--muted)}
+    .metrics-bar{position:relative;z-index:1;background:linear-gradient(90deg,#0d1117 0%,#1c2331 100%);color:#eaecef;border-bottom:1px solid rgba(255,255,255,.08)}
+    .metrics-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);font-size:.92rem;line-height:1;white-space:nowrap}
+    .metrics-label{opacity:.8}
+    .navbar{background:#0d1117}.navbar-brand img{margin-right:.5rem}
+    /* 상단 고정 섹션 내비 */
+    .section-nav{position:sticky;top:56px;z-index:1030;background:rgba(13,17,23,.8);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .section-nav .nav-link{color:#cbd5e1}
+    .section-nav .nav-link.active{color:white;border-bottom:2px solid var(--accent)}
+    /* 드롭다운이 카드보다 위로 떠야 함 */
+    .dropdown-menu{z-index:2000}
+  </style>
+</head>
+<body>
+  <!-- 상단 메뉴와 인포바를 외부에서 끌어옵니다 -->
+  <div id="menu-placeholder"></div>
+  <div id="infobar-placeholder"></div>
+
+
+
+  <main class="container-narrow" aria-live="polite">
+    <!-- 소개 -->
+    <section id="intro" class="glass-card mb-3">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">HEX (PAW 유틸리티 토큰)</h5>
+        <span class="badge text-bg-light">opBNB</span>
+      </div>
+      <div class="card-body">
+        <ul class="mb-2" style="padding-left: 1rem;">
+          <li class="list-group-item">보유한 HEX 비율에 따라 매주 PAW가 분배됩니다.</li>
+          <li class="list-group-item">판매는 레벨 6 이상이며 거래가능 상태가 3일 때만 가능합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 가격 차트 -->
+    <section id="chart" class="glass-card mb-3">
+      <div class="card-header">
+        <div class="d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">HEX 가격 변화</h6>
+          <button type="button" class="btn btn-sm btn-outline-secondary">
+            <span id="calD">-</span>
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="myChart" class="w-100" style="height: 360px;"></div>
+      </div>
+    </section>
+
+    <!-- 기본 정보 -->
+    <section id="basics" class="glass-card mb-3">
+      <div class="card-header">
+        <h6 class="mb-0">HEX 기본 정보</h6>
+      </div>
+      <div class="card-body">
+        <ul class="mb-2" style="padding-left: 1rem;">
+          <li class="list-group-item">거래가능 상태: <span id="Act">-</span></li>
+          <p class="small-text">설명: 1 = 매수, 2 = 분배, 3 = 매도</p>
+
+          <li class="list-group-item">스마트컨트랙트 PAW 잔고: <span id="Cyabal">-</span> PAW</li>
+          <li class="list-group-item">스마트컨트랙트 HEX 잔고: <span id="Mutbal">-</span> HEX</li>
+          <li class="list-group-item">HEX 유통량: <span id="Mutcir">-</span> HEX</li>
+          <li class="list-group-item">1 HEX 가격: <span id="Mprice">-</span> PAW</li>
+          <li class="list-group-item">1 HEX 배당(레벨 10): <span id="Mallow">-</span> PAW</li>
+          <li class="list-group-item">배당을 받으려면 이 거래소에서 최소 1 HEX 이상 매수 이력이 필요합니다.</li>
+          <li class="list-group-item">5,000 HEX 이상 보유 멤버는 주간 배당 대상입니다
+            <a class="btn btn-light ms-2" href="./memberjoin.html" role="button">마이페이지 »</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <button class="btn btn-outline-success" type="button" onclick="cutmemberLogin()">내 상태 확인(지갑 연결)</button>
+          <button class="btn btn-outline-success" type="button" onclick="Allow()">배당 받기</button>
+        </div>
+
+        <ul class="mb-0" style="padding-left: 1rem;">
+          <li class="list-group-item">내 HEX: <span id="myCut">-</span> HEX</li>
+          <li class="list-group-item">내 HEX 시가: <span id="myCutvalue">-</span> PAW</li>
+          <li class="list-group-item">이번 배당 예상: <span id="myAllow">-</span> PAW</li>
+          <li class="list-group-item">다음 배당까지 남은 시간: <span id="epsLeftTime">-</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 거래 -->
+    <section id="exchange" class="glass-card mb-4">
+      <div class="card-header">
+        <h6 class="mb-0">HEX 거래</h6>
+      </div>
+      <div class="card-body p-4">
+        <div class="alert alert-warning text-center mb-4" role="alert">
+          매수는 레벨 1 이상부터 가능합니다.
+        </div>
+
+        <div class="input-group mb-4">
+          <input type="text" id="buyAmount" class="form-control form-control-lg" placeholder="매수할 HEX 수량(정수)" aria-label="HEX amount to buy">
+          <button class="btn btn-primary px-4 fw-bold" type="button" onclick="Buymut()">매수</button>
+        </div>
+
+        <div class="alert alert-danger text-center mb-4" role="alert">
+          매도는 레벨 6 이상, 그리고 거래가능 상태가 3일 때만 가능합니다.
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="sellAmount" class="form-control form-control-lg" placeholder="매도할 HEX 수량(정수)" aria-label="HEX amount to sell">
+          <button class="btn btn-outline-danger px-4 fw-bold" type="button" onclick="Sellmut()">매도</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="glass-card mb-5">
+      <div class="card-header">
+        <h6 class="mb-0">자주 묻는 질문</h6>
+      </div>
+      <div class="card-body">
+        <div class="accordion" id="faqAcc">
+          <div class="accordion-item bg-transparent text-light">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f1">배당 받는 조건은?</button>
+            </h2>
+            <div id="f1" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+              <div class="accordion-body">이 거래소에서 1 HEX 이상 매수 이력이 있고, 보유 수량과 레벨 조건을 충족해야 합니다.</div>
+            </div>
+          </div>
+          <div class="accordion-item bg-transparent text-light">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">거래가능 상태 값은?</button>
+            </h2>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+              <div class="accordion-body">1=매수, 2=분배, 3=매도 모드입니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer" class="container-narrow my-4 small muted"></div>
+
+  <!-- Scripts: 반드시 JS 번들을 포함해야 드롭다운/토글이 동작합니다 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js" crossorigin="anonymous"></script>
+
+  <!-- 기존 페이지 스크립트 -->
+  <script src="../src/dashboard.js"></script>
+  <script src="../src/hexbank.js"></script>
+  <script src="src/topinfo.js"></script>
+
+  <script>
+    // 안전 로더
+    async function safeFetchText(url){
+      try{
+        const res = await fetch(url, { cache: "no-cache" });
+        if (!res.ok) throw new Error(String(res.status));
+        const ct = res.headers.get("content-type") || "";
+        if (!ct.includes("text/html")) throw new Error("Not HTML");
+        return await res.text();
+      }catch(e){
+        console.warn("[include] failed:", url, e?.message || e);
+        return null;
+      }
+    }
+
+    // 부트스트랩 컴포넌트 재초기화
+    function initBootstrapComponents(root=document){
+      // 드롭다운
+      root.querySelectorAll('[data-bs-toggle="dropdown"]').forEach(el=>{
+        bootstrap.Dropdown.getOrCreateInstance(el);
+      });
+      // 콜랩스/아코디언
+      root.querySelectorAll('.collapse').forEach(el=>{
+        bootstrap.Collapse.getOrCreateInstance(el,{toggle:false});
+      });
+      // 오프캔버스(있다면)
+      root.querySelectorAll('.offcanvas').forEach(el=>{
+        bootstrap.Offcanvas.getOrCreateInstance(el);
+      });
+      // 툴팁/팝오버(있다면)
+      root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>{
+        bootstrap.Tooltip.getOrCreateInstance(el);
+      });
+      root.querySelectorAll('[data-bs-toggle="popover"]').forEach(el=>{
+        bootstrap.Popover.getOrCreateInstance(el);
+      });
+    }
+
+    async function loadHeader(){
+      const html = await safeFetchText("index.html");
+      if (!html) return;
+      const host = document.getElementById("menu-placeholder");
+      const info_host = document.getElementById("infobar-placeholder");
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const nav = doc.querySelector('nav');
+      const infobar = doc.querySelector('.metrics-bar');
+      if (host && nav){
+        host.appendChild(nav);
+        initBootstrapComponents(host); // 주입 후 초기화
+      }
+      if (info_host && infobar){
+        info_host.appendChild(infobar);
+      }
+
+      // 인포바 데이터
+      const callTopDataOnce = () => {
+        try{
+          if (window.TopInfo && typeof window.TopInfo.topData === "function"){ window.TopInfo.topData(); return true; }
+          if (typeof window.topData === "function"){ window.topData(); return true; } // legacy
+        }catch(e){
+          console.warn("[page] topData() failed:", e?.message || e);
+        }
+        return false;
+      };
+      if (!callTopDataOnce()){
+        let tries = 0, maxTries = 20, interval = 300;
+        const timer = setInterval(()=>{
+          tries++;
+          if (callTopDataOnce() || tries >= maxTries) clearInterval(timer);
+        }, interval);
+      }
+    }
+
+    async function loadFooter(){
+      const html = await safeFetchText("../footer.html");
+      if (!html) return;
+      const host = document.getElementById("footer");
+      if (host) host.innerHTML = html;
+    }
+
+    // 섹션 내비 활성 표시
+    function wireSectionSpy(){
+      const links = [...document.querySelectorAll('.section-nav .nav-link')];
+      const map = links.map(a=>({a, id: a.getAttribute('href')}));
+      const obs = new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+          if (e.isIntersecting){
+            const id = '#'+e.target.id;
+            links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')===id));
+          }
+        });
+      }, {rootMargin: "-30% 0px -60% 0px", threshold: 0.01});
+      ['intro','chart','basics','exchange','faq'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    }
+
+    window.addEventListener("load", async ()=>{
+      await loadHeader();
+      await loadFooter();
+      initBootstrapComponents(document);
+      try { feather && feather.replace(); } catch {}
+      wireSectionSpy();
+    });
+  </script>
+</body>
+</html>
