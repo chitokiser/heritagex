@@ -29,12 +29,16 @@
     return (typeof it.showIndex === 'boolean') ? it.showIndex : true; // 기본 true
   }
 
+  function showOnAuction(it){
+    return (typeof it.showAuction === 'boolean') ? it.showAuction : true; // 기본 true
+  }
+
   function render(items){
     ownedGrid.innerHTML=''; auctionGrid.innerHTML='';
     const list = Object.values(items||{});
 
     const owned = list.filter(i => showOnIndex(i) && (i.status||'owned')==='owned');
-    const auction = list.filter(i => showOnIndex(i) && i.status==='ready_for_auction');
+    const auction = list.filter(i => showOnAuction(i) && i.status==='ready_for_auction');
 
     owned.forEach(i => ownedGrid.appendChild(makeCard(i)));
     auction.forEach(i => auctionGrid.appendChild(makeCard(i)));

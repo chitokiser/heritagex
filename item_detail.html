@@ -1,93 +1,128 @@
+<!-- item_detail.html -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>아이템 상세</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>아이템 상세</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body{background:#0d1117;color:#eaecef}
+    .card, .card * { color:#fff !important; }
+  </style>
 </head>
 <body>
+  <!-- Navigation -->
+  <div id="menu-placeholder"></div>
+  <div id="infobar-placeholder"></div>
 
-    <!-- Navigation -->
-    <div id="menu-placeholder"></div>
-    <div id="infobar-placeholder"></div>
-
-    <div class="container mt-5">
-        <div id="item-detail" class="row">
-            <!-- Item detail will be dynamically inserted here -->
-        </div>
+  <div class="container mt-5">
+    <div id="loading" class="text-center py-5">
+      <div class="spinner-border"></div>
+      <div class="mt-2 text-secondary">불러오는 중…</div>
     </div>
+    <div id="empty" class="text-center py-5 d-none"><div class="text-secondary">아이템을 찾을 수 없습니다.</div></div>
+    <div id="item-detail" class="row d-none"></div>
+  </div>
 
-    <!-- Footer -->
-    <footer class="py-5 bg-dark">
-        <div class="container">
-         <a class="navbar-brand" href="index.html"><img src="images/hexlogo.png" alt="HeritageX Logo" style="height: 30px;">CopyWriter HeritageX</a>
-        </div>
-    </footer>
+  <footer class="py-5 bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/hexlogo.png" alt="HeritageX Logo" style="height:30px;">CopyWriter HeritageX
+      </a>
+    </div>
+  </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
-    <script src="firebase.js"></script>
-    <script src="src/topinfo.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-          // Load navigation
-          fetch('index.html')
-            .then(r => r.text())
-            .then(html => { 
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const nav = doc.querySelector('nav');
-                const infobar = doc.querySelector('.metrics-bar');
-                document.getElementById('menu-placeholder').appendChild(nav);
-                document.getElementById('infobar-placeholder').appendChild(infobar);
-             })
-            .catch(err => console.error('Error loading navigation:', err));
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-          const itemDetail = document.getElementById('item-detail');
-          const urlParams = new URLSearchParams(window.location.search);
-          const itemId = urlParams.get('id');
+  <!-- Firebase compat CDN: app + auth + database + firestore (firebase.js에서 사용) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
 
-          if (!itemId) {
-              itemDetail.innerHTML = '<p>아이템 ID가 제공되지 않았습니다.</p>';
-              return;
-          }
+  <!-- 공용 초기화 -->
+  <script src="firebase.js"></script>
+  <script src="src/topinfo.js"></script>
 
-          // Get a reference to the specific item in Firebase
-          const itemRef = database.ref('items/' + itemId);
+  <script>
+    const $menu = document.getElementById('menu-placeholder');
+    const $info = document.getElementById('infobar-placeholder');
+    const $loading = document.getElementById('loading');
+    const $empty = document.getElementById('empty');
+    const $detail = document.getElementById('item-detail');
 
-          // Fetch the data once
-          itemRef.once('value', (snapshot) => {
-              const item = snapshot.val();
+    function show(el, on){ el.classList.toggle('d-none', !on); }
+    function getParam(name){ return new URLSearchParams(location.search).get(name); }
 
-              if (item) {
-                  const detailContent = `
-                    <div class="col-md-6">
-                        <img src="${item.imageUrl}" class="img-fluid" alt="${item.name}">
-                    </div>
-                    <div class="col-md-6">
-                        <h2>${item.name}</h2>
-                        <p class="text-muted">No. ${item.id.substring(0, 6)}...</p>
-                        <hr>
-                        <h4>감정 가격</h4>
-                        <p>${item.price} USD</p>
-                        <h4>요약 설명</h4>
-                        <p>${item.summary}</p>
-                        <h4>상세 설명</h4>
-                        <div>${item.details}</div>
-                    </div>
-                  `;
-                  itemDetail.innerHTML = detailContent;
-              } else {
-                  itemDetail.innerHTML = '<p>아이템을 찾을 수 없습니다.</p>';
-              }
-          }, (error) => {
-              console.error("Firebase read failed: " + error.message);
-              itemDetail.innerHTML = '<p>데이터를 불러오는 중 오류가 발생했습니다.</p>';
-          });
-        });
-    </script>
+    // 네비/인포바 로드
+    fetch('index.html')
+      .then(r => r.text())
+      .then(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const nav = doc.querySelector('nav');
+        const infobar = doc.querySelector('.metrics-bar');
+        if(nav) $menu.appendChild(nav);
+        if(infobar) $info.appendChild(infobar);
+      })
+      .catch(err => console.error('Error loading navigation:', err));
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const id = getParam('id');
+      if(!id){
+        show($loading, false); show($empty, true);
+        $empty.innerHTML = '<div class="text-secondary">아이템 ID가 제공되지 않았습니다.</div>';
+        return;
+      }
+
+      if(!window.firebase || !window.database){
+        console.error('Firebase not initialized');
+        alert('Firebase 초기화 오류: 콘솔을 확인하세요.');
+        return;
+      }
+
+      show($loading, true); show($empty, false); show($detail, false);
+
+      // 경로 가정: items/{id}
+      const ref = window.database.ref('items/'+id);
+      ref.on('value', snap => {
+        const item = snap.val();
+        show($loading, false);
+
+        if(!item){
+          show($empty, true);
+          return;
+        }
+
+        const name = item.name || '무제';
+        const price = item.price || '-';
+        const summary = item.summary || '-';
+        const details = item.details || '-';
+        const imageUrl = item.imageUrl || `images/auction/${id}.jpg`;
+        const noShort = (id+'').slice(0,6);
+
+        $detail.innerHTML = `
+          <div class="col-md-6">
+            <img src="${imageUrl}" class="img-fluid" alt="${name}" onerror="this.src='images/nft/placeholder.png'"/>
+          </div>
+          <div class="col-md-6">
+            <h2>${name}</h2>
+            <p class="text-secondary">No. ${noShort}…</p>
+            <hr/>
+            <h4>감정 가격</h4>
+            <p>${price} USD</p>
+            <h4>요약 설명</h4>
+            <p>${summary}</p>
+            <h4>상세 설명</h4>
+            <div>${details}</div>
+          </div>`;
+        show($detail, true);
+      }, err => {
+        show($loading, false); show($empty, true);
+        console.error('DB read error', err);
+      });
+    });
+  </script>
 </body>
 </html>

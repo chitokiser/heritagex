@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <td>${it.name||''}</td>
         <td>${it.price||''}</td>
         <td>${it.status||'owned'}</td>
-        <td>${showIndex ? '✓' : '–'}</td>
+        <td><input type="checkbox" class="show-index-checkbox" data-id="${it.id}" ${showIndex ? 'checked' : ''}></td>
         <td>${showItem  ? '✓' : '–'}</td>
         <td>${showAuct  ? '✓' : '–'}</td>
         <td>
@@ -51,6 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
       itemList.appendChild(tr);
     }
   }
+
+  itemList.addEventListener('change', (e) => {
+    if (e.target.classList.contains('show-index-checkbox')) {
+      const id = e.target.getAttribute('data-id');
+      const isChecked = e.target.checked;
+      itemsRef.child(id).update({ showIndex: isChecked });
+    }
+  });
 
   itemsRef.on('value', (snapshot) => {
     renderItems(snapshot.val());

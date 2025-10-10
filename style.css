@@ -1,196 +1,212 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap');
+
+:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #f0f0f0;
+  --accent-color: #d4af37; /* Gold accent */
+  --text-color: #333;
+  --text-color-light: #fff;
+  --background-color: #fff;
+  --font-family-serif: 'Noto Serif KR', serif;
+}
 
 body {
-    font-family: 'Playfair Display', serif;
-    background-color: #f4e9d8; /* Parchment color */
-    color: #3e2723; /* Dark brown */
+  font-family: var(--font-family-serif);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
 }
 
 .navbar {
-    background-color: #5d4037 !important; /* Darker brown for navbar */
-    border-bottom: 2px solid #a1887f; /* Lighter brown border */
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .navbar-brand, .nav-link {
-    color: #f4e9d8 !important; /* Parchment color for text */
-    font-weight: bold;
+  color: var(--primary-color) !important;
+  font-weight: 700;
+}
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover img {
+  transform: rotate(-10deg);
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Dropdown Menu Fix */
+.dropdown-menu {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border-radius: 0;
+}
+
+.dropdown-item {
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-item:hover {
+  background-color: var(--accent-color);
+  color: var(--text-color-light);
 }
 
 .hero-section {
-    background: url('https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?q=80&w=1770&auto=format&fit=crop') no-repeat center center;
-    background-size: cover;
-    height: 60vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+  height: 100vh;
+  background: url('images/card/청동태식탑.png') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  color: var(--text-color-light);
 }
 
 .hero-section::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
 }
 
 .hero-section .container {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
+  padding-top: 56px; /* Offset for fixed navbar */
 }
 
 .hero-section h1 {
-    font-size: 4rem;
+  font-size: 4.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: 1rem;
+}
+
+.hero-section .lead {
+  font-size: 1.5rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  margin-bottom: 2rem;
+}
+
+.btn-outline-light {
+    border-width: 2px;
+    border-radius: 0;
+    padding: 12px 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--text-color-light);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+    font-size: 2.5rem;
     font-weight: 700;
 }
 
-.btn-primary {
-    background-color: #a1887f; /* Lighter brown */
-    border-color: #a1887f;
-    color: #f4e9d8;
-    border-radius: 0;
-    padding: 15px 30px;
-    font-size: 1.2rem;
+.hx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
 }
 
-.btn-primary:hover {
-    background-color: #8d6e63; /* Slightly darker brown on hover */
-    border-color: #8d6e63;
+.hx-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card {
-    background-color: #efebe9; /* Light grayish brown */
-    border: 1px solid #d7ccc8; /* Lighter border */
-    border-radius: 0;
+.hx-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
 }
 
-.card-title a {
-    color: #3e2723;
-    text-decoration: none;
+.hx-card img {
+  width: 100%;
+  height: 300px; /* 높이를 늘려 이미지가 더 잘 보이도록 조정 */
+  object-fit: contain; /* 이미지가 잘리지 않고 모두 보이도록 설정 */
+  background-color: #f8f9fa; /* 이미지가 없는 영역의 배경색 지정 */
 }
 
-.card-title a:hover {
-    text-decoration: underline;
+.hx-card .body {
+  padding: 1.5rem;
 }
 
-.card-footer {
-    background-color: #d7ccc8; /* Lighter brown for footer */
-    border-top: 1px solid #bcaaa4;
+.hx-card .hx-price {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent-color);
+}
+
+.hx-card .hx-badge {
+  display: inline-block;
+  padding: .25rem .75rem;
+  border-radius: 4px;
+  font-size: .8rem;
+  background-color: #eef2ff;
+  color: #4338ca;
 }
 
 footer.bg-dark {
-    background-color: #3e2723 !important; /* Darkest brown for footer */
+  background-color: var(--primary-color) !important;
+  color: var(--text-color-light);
+  padding: 3rem 0;
 }
 
-/* --- NFT 카드 가독성/이미지 확대 오버라이드 --- */
-.nft-card{
-  background: rgba(17,24,39,.9);
-  border: 1px solid rgba(255,255,255,.14);
-  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+.metrics-bar {
+    background: #e9ecef; /* 더 어두운 회색 배경 */
+    border-bottom: 1px solid #dee2e6; /* 더 뚜렷한 하단 테두리 */
+    padding: 0.5rem 0;
 }
 
-/* 이미지: 더 크게 + 화면 크기별 유연 */
-.nft-card .card-img-top{
-  width: 100%;
-  aspect-ratio: 4 / 3;        /* 비율 고정 */
-  height: auto;               /* 브라우저가 비율대로 계산 */
-  object-fit: cover;
-  background:#0b1220;
-}
-@media (min-width: 576px){ .nft-card .card-img-top{ height: 360px; } }
-@media (min-width: 992px){ .nft-card .card-img-top{ height: 420px; } }
-@media (min-width: 1200px){ .nft-card .card-img-top{ height: 460px; } }
-
-/* 본문 색/크기 강화 */
-.nft-card .card-body{
-  color:#f8fafc;
-  background: linear-gradient(180deg, rgba(15,23,42,.92), rgba(15,23,42,.92));
-  padding: 14px 16px;
-}
-.nft-card .card-title{
-  color:#ffffff;
-  font-weight: 700;
-  font-size: 1.12rem;
-  line-height: 1.35;
-  margin-bottom: .5rem;
-  display: -webkit-box;         /* 두 줄 말줄임 */
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+.metrics-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .8rem;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    font-size: .9rem;
 }
 
-/* 메타 리스트(가격/소유자 등) 가독성 강화 */
-.nft-card ul{
-  font-size: .95rem;
-  color:#e5e7eb;
+.metrics-label {
+    opacity: .7;
 }
-.nft-card ul li{ margin-bottom: .25rem; }
-.nft-card ul li.muted{ color:#cbd5e1 !important; opacity: 1; }
-
-/* 푸터 대비 향상 */
-.nft-card .card-footer{
-  background: rgba(15,23,42,.92);
-  border-top: 1px solid rgba(255,255,255,.12);
-}
-.chip{
-  color:#e5e7eb;
-  border-color: rgba(255,255,255,.22);
-  background: rgba(255,255,255,.06);
-}
-
-/* 버튼 선명도 */
-.nft-card .btn{
-  --bs-btn-color:#e5e7eb;
-  --bs-btn-border-color: rgba(255,255,255,.28);
-}
-.nft-card .btn-success{
-  --bs-btn-color:#0b1526;
-  --bs-btn-bg:#22c55e;
-  --bs-btn-border-color:#22c55e;
-  --bs-btn-hover-bg:#19ad4f;
-  --bs-btn-hover-border-color:#19ad4f;
-}
-
-
-
-
-  /* 기본 텍스트를 확실히 밝게 */
-  html, body { color: var(--text-strong); }
-  .navbar, .metrics-bar, .card, .goods-card { color: var(--text-strong); }
-
-  /* 카드 내부 텍스트 */
-  .goods-card .card-title,
-  .goods-card .card-body,
-  .goods-card .card-footer,
-  .goods-card .card-text,
-  .goods-card .list-unstyled li { color: var(--text-strong); }
-
-  /* 보조 텍스트 */
-  .muted, .text-muted, .form-text, small { color: var(--text-muted) !important; opacity: 1 !important; }
-
-  /* 링크/메뉴 가독성 */
-  a, .nav-link, .dropdown-item { color: var(--text-soft); }
-  a:hover, .nav-link:hover, .dropdown-item:hover { color:#fff; }
-
-  /* 드롭다운도 다크 테마에 맞게 */
-  .dropdown-menu { background: var(--surface-2); border-color: rgba(255,255,255,.14); }
-  .dropdown-item { color: var(--text-soft); }
-  .dropdown-item:hover { background:#111827; color:#fff; }
-
-  /* 칩/뱃지 */
-  .chip { color: var(--text-soft); border-color: rgba(255,255,255,.25); }
-
-  /* 버튼 대비 향상 */
-  .btn-outline-light { color:#fff; border-color: rgba(255,255,255,.5); }
-  .btn-outline-light:hover { background: rgba(255,255,255,.12); border-color:#fff; }
-  .btn-white-outline{ --bs-btn-color:#fff; --bs-btn-border-color:rgba(255,255,255,.35); --bs-btn-hover-bg:rgba(255,255,255,.12); --bs-btn-hover-border-color:#fff; }
-
-  /* 스피너도 밝게 */
-  .spinner-border { color:#fff; } /* BS5는 currentColor 사용 */
-
-  /* 입력 placeholder 가독성 */
-  ::placeholder { color:#94a3b8; }
-

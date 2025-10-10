@@ -1,94 +1,135 @@
+<!-- item.html -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>재단소유자산</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <!-- 인포바가 각 페이지에서 동일하게 보이도록 기본 스타일(안전용) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>재단소유자산</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
   <style>
     .metrics-bar{background:linear-gradient(90deg,#0d1117 0%,#1c2331 100%);color:#eaecef;border-bottom:1px solid rgba(255,255,255,.08)}
     .metrics-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);font-size:.92rem;line-height:1;white-space:nowrap}
     .metrics-label{opacity:.8}
     .navbar{background:#0d1117}.navbar-brand img{margin-right:.5rem}
+    body{background:#0d1117;color:#eaecef}
+    .card, .card * { color:#fff !important; }
   </style>
 </head>
 <body>
+  <!-- Navigation & Infobar (index.html에서 가져오기) -->
+  <div id="menu-placeholder"></div>
+  <div id="infobar-placeholder"></div>
 
-    <!-- Navigation -->
-    <div id="menu-placeholder"></div>
-    <div id="infobar-placeholder"></div>
-
-    <div class="container mt-5">
-        <h2 class="mb-4">재단소유자산</h2>
-        <div id="item-list" class="row row-cols-1 row-cols-md-3 g-4">
-            <!-- Items will be dynamically inserted here -->
-        </div>
+  <div class="container mt-5">
+    <h2 class="mb-4">소유자산</h2>
+    <div id="item-list" class="row row-cols-1 row-cols-md-3 g-4"></div>
+    <div id="empty" class="text-center py-5 d-none"><div class="text-secondary">등록된 아이템이 없습니다.</div></div>
+    <div id="loading" class="text-center py-5">
+      <div class="spinner-border"></div>
+      <div class="mt-2 text-secondary">불러오는 중…</div>
     </div>
+  </div>
 
-    <!-- Footer -->
-    <footer class="py-5 bg-dark">
-        <div class="container">
-         <a class="navbar-brand" href="index.html"><img src="images/hexlogo.png" alt="HeritageX Logo" style="height: 30px;">CopyWriter HeritageX</a>
-        </div>
-    </footer>
+  <footer class="py-5 bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/hexlogo.png" alt="HeritageX Logo" style="height:30px;">CopyWriter HeritageX
+      </a>
+    </div>
+  </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
-    <script src="firebase.js"></script>
-    <script src="src/topinfo.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-          // Load navigation
-          fetch('index.html')
-            .then(r => r.text())
-            .then(html => { 
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const nav = doc.querySelector('nav');
-                const infobar = doc.querySelector('.metrics-bar');
-                document.getElementById('menu-placeholder').appendChild(nav);
-                document.getElementById('infobar-placeholder').appendChild(infobar);
-             })
-            .catch(err => console.error('Error loading navigation:', err));
-    
-          // Firebase is initialized in firebase.js
-          const database = firebase.database();
-          const itemList = document.getElementById('item-list');
-          // Query for items with status 'owned'
-          const itemsRef = database.ref('items').orderByChild('status').equalTo('owned');
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-          itemsRef.on('value', (snapshot) => {
-              const items = snapshot.val();
-              itemList.innerHTML = ''; // Clear existing items
+  <!-- Firebase compat CDN: app + auth + database + firestore (firebase.js에서 사용) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
 
-              if (!items) {
-                  itemList.innerHTML = '<p>등록된 아이템이 없습니다.</p>';
-                  return;
-              }
+  <!-- 공용 초기화 -->
+  <script src="firebase.js"></script>
+  <script src="src/topinfo.js"></script>
 
-              Object.keys(items).forEach(key => {
-                  const item = items[key];
-                  const card = `
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="${item.imageUrl}" class="card-img-top" alt="${item.name}">
-                            <div class="card-body">
-                                <h5 class="card-title">${item.name}</h5>
-                                <p class="card-text">No. ${item.id.substring(0, 6)}...</p>
-                                <p class="card-text"><strong>감정 가격:</strong> ${item.price}</p>
-                                <p class="card-text">${item.summary}</p>
-                                <a href="item_detail.html?id=${item.id}" class="btn btn-primary">상세 보기</a>
-                            </div>
-                        </div>
-                    </div>
-                  `;
-                  itemList.innerHTML += card;
-              });
-          });
+  <script>
+    const $menu = document.getElementById('menu-placeholder');
+    const $info = document.getElementById('infobar-placeholder');
+    const $list = document.getElementById('item-list');
+    const $empty = document.getElementById('empty');
+    const $loading = document.getElementById('loading');
+
+    function show(el, on){ el.classList.toggle('d-none', !on); }
+
+    // 네비/인포바 로드
+    fetch('index.html')
+      .then(r => r.text())
+      .then(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const nav = doc.querySelector('nav');
+        const infobar = doc.querySelector('.metrics-bar');
+        if(nav) $menu.appendChild(nav);
+        if(infobar) $info.appendChild(infobar);
+      })
+      .catch(err => console.error('Error loading navigation:', err));
+
+    // 데이터 로드
+    document.addEventListener('DOMContentLoaded', ()=>{
+      if(!window.firebase || !window.database){
+        console.error('Firebase not initialized');
+        alert('Firebase 초기화 오류: 콘솔을 확인하세요.');
+        return;
+      }
+
+      show($loading, true);
+      show($empty, false);
+      $list.innerHTML = '';
+
+      // status == 'owned' 인 항목
+      const q = window.database.ref('items').orderByChild('status').equalTo('owned');
+      q.on('value', snap => {
+        show($loading, false);
+        $list.innerHTML = '';
+
+        const data = snap.val();
+        if(!data){
+          show($empty, true);
+          return;
+        }
+        const keys = Object.keys(data);
+        if(keys.length === 0){
+          show($empty, true);
+          return;
+        }
+
+        keys.forEach(key => {
+          const item = data[key] || {};
+          const id = item.id || key; // 내부필드 id가 없으면 키 사용
+          const name = item.name || '무제';
+          const imageUrl = item.imageUrl || `images/auction/${id}.jpg`;
+          const price = item.price || '-';
+          const summary = item.summary || '-';
+          const noShort = (id+'').slice(0,6);
+
+          const card = document.createElement('div');
+          card.className = 'col';
+          card.innerHTML = `
+            <div class="card h-100 bg-black border-secondary">
+              <img src="${imageUrl}" class="card-img-top" alt="${name}" onerror="this.src='images/nft/placeholder.png'"/>
+              <div class="card-body">
+                <h5 class="card-title">${name}</h5>
+                <p class="card-text">No. ${noShort}…</p>
+                <p class="card-text"><strong>감정 가격:</strong> ${price}</p>
+                <p class="card-text">${summary}</p>
+                <a href="item_detail.html?id=${encodeURIComponent(id)}" class="btn btn-primary">상세 보기</a>
+              </div>
+            </div>`;
+          $list.appendChild(card);
         });
-    </script>
+      }, err => {
+        show($loading, false); show($empty, true);
+        console.error('Firebase read failed:', err);
+      });
+    });
+  </script>
 </body>
 </html>
