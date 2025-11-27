@@ -23,63 +23,50 @@
     .goods-card .card-img-top{height:320px;object-fit:cover;background:#0b1220}
     .chip{display:inline-block;font-size:.8rem;padding:.2rem .5rem;border:1px solid rgba(255,255,255,.18);border-radius:9999px;background:rgba(255,255,255,.07)}
     .btn-white-outline{--bs-btn-color:#fff;--bs-btn-border-color:rgba(255,255,255,.35);--bs-btn-hover-bg:rgba(255,255,255,.12);--bs-btn-hover-border-color:#fff}
-  /* ====== GOODS: 카드 가독성 강화 패치 ====== */
-.goods-card{
-  background: rgba(13,19,33,.94) !important;            /* 더 진한 바탕 */
-  border: 1px solid rgba(255,255,255,.18) !important;
-  color:#fff !important;
-}
-.goods-card *{ color:#fff !important; }                  /* 부트스트랩 기본색 덮어쓰기 */
 
-.goods-card .card-body,
-.goods-card .card-footer{
-  background: transparent !important;                    /* 통일 */
-}
-
-/* 타이틀/텍스트 대비 업 */
-.goods-card .card-title{
-  font-weight: 800;
-  letter-spacing:.2px;
-  text-shadow: 0 1px 0 rgba(0,0,0,.35);
-}
-.goods-card ul.list-unstyled li{
-  color:#e5e7eb !important;                              /* 본문 회색 → 밝게 */
-  opacity: .95;
-}
-
-/* 보조/설명 텍스트(too dim 방지) */
-.muted{ color:#cfd8e3 !important; }                      /* 기존 #cbd5e1 보다 약간 밝게 */
-
-/* 칩/뱃지 선명도 */
-.chip{
-  background: rgba(255,255,255,.10) !important;
-  border: 1px solid rgba(255,255,255,.28) !important;
-  font-weight:600;
-}
-
-/* 버튼 대비 */
-.btn-white-outline{
-  --bs-btn-color:#fff;
-  --bs-btn-border-color:rgba(255,255,255,.55);
-  --bs-btn-hover-bg:rgba(255,255,255,.16);
-  --bs-btn-hover-border-color:#fff;
-}
-.btn-success.btn-sm{ box-shadow:0 6px 18px rgba(16,185,129,.25); }
-.btn-warning.btn-sm{ color:#111 !important; font-weight:700; }
-
-/* 카드 호버 시 미세 상승 + 테두리 강조 */
-.goods-card:hover{
-  transform: translateY(-3px);
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-  border-color: rgba(255,255,255,.32) !important;
-  box-shadow: 0 16px 40px rgba(0,0,0,.35);
-}
-
-/* 이미지가 너무 밝을 때 대비 유지(선택/권장) */
-.goods-card .card-img-top{
-  filter: brightness(.92) contrast(1.05);
-}
-
+    /* ====== GOODS: 카드 가독성 강화 ====== */
+    .goods-card{
+      background: rgba(13,19,33,.94) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      color:#fff !important;
+    }
+    .goods-card *{ color:#fff !important; }
+    .goods-card .card-body,
+    .goods-card .card-footer{
+      background: transparent !important;
+    }
+    .goods-card .card-title{
+      font-weight: 800;
+      letter-spacing:.2px;
+      text-shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+    .goods-card ul.list-unstyled li{
+      color:#e5e7eb !important;
+      opacity: .95;
+    }
+    .muted{ color:#cfd8e3 !important; }
+    .chip{
+      background: rgba(255,255,255,.10) !important;
+      border: 1px solid rgba(255,255,255,.28) !important;
+      font-weight:600;
+    }
+    .btn-white-outline{
+      --bs-btn-color:#fff;
+      --bs-btn-border-color:rgba(255,255,255,.55);
+      --bs-btn-hover-bg:rgba(255,255,255,.16);
+      --bs-btn-hover-border-color:#fff;
+    }
+    .btn-success.btn-sm{ box-shadow:0 6px 18px rgba(16,185,129,.25); }
+    .btn-warning.btn-sm{ color:#111 !important; font-weight:700; }
+    .goods-card:hover{
+      transform: translateY(-3px);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      border-color: rgba(255,255,255,.32) !important;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    }
+    .goods-card .card-img-top{
+      filter: brightness(.92) contrast(1.05);
+    }
   </style>
 </head>
 <body>
@@ -157,7 +144,13 @@
       <div class="col-12 col-md-3"><div class="goods-card p-3"><div class="muted small">누적 판매 금액</div><div id="stTotal" class="fs-5">-</div></div></div>
       <div class="col-12 col-md-3"><div class="goods-card p-3"><div class="muted small">누적 판매 수량</div><div id="stSum" class="fs-5">-</div></div></div>
       <div class="col-12 col-md-3"><div class="goods-card p-3"><div class="muted small">출금 가능(waa)</div><div id="stWaa" class="fs-5">-</div></div></div>
-      <div class="col-12 col-md-3"><div class="goods-card p-3"><div class="muted small">세금(tax)</div><div id="stTax" class="fs-5">-</div></div></div>
+      <div class="col-12 col-md-3">
+        <div class="goods-card p-3">
+          <div class="muted small">세금(tax)</div>
+          <div id="stTax" class="fs-5">-</div>
+          <button class="btn btn-white-outline btn-sm mt-2 w-100" id="btnWithdrawAdmin">정산 출금</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -191,7 +184,8 @@
     /***********************
      *  Contract addresses
      ***********************/
-    const GOODS_ADDR   = "0x0C17b5Dc7849e17334F0645E165eB3a4731E5066"; // hexGoods
+    // 새로 배포한 hexGoods 컨트랙트 주소로 교체해서 사용
+    const GOODS_ADDR   = "0x99c5158482b22a0166f43aC898F579D98D66bE0B"; // hexGoods
     const PAW_ADDR     = "0xCC1ce312b7A7C4A78ffBf51F8fc0e087C1D4c72f"; // PAW (erc20)
     const HEXBANK_ADDR = "0xac900B54b9E05306DD2AaA679373e3284E9E930e"; // hexbank (level 확인용)
 
@@ -206,11 +200,11 @@
       "function waa() view returns (uint256)",
       "function tax() view returns (uint256)",
       "function staff(address) view returns (uint)",
-      "function buyGoods(uint256) returns ()",
+      "function buyGoods(uint256)",
       "function setprice(uint256,uint256)",
       "function setname(uint256,string)",
       "function setnid(uint256,uint256)",
-      "function setstock(uint256,uint256)",   // 주의: 컨트랙트 내 구현 버그 가능(가격에 대입)
+      "function setstock(uint256,uint256)",
       "function fee() view returns(uint256)",
       "function feeup(uint256)",
       "function Withdraw()"
@@ -235,11 +229,19 @@
     let userProvider, signer, user, goodsWrite, pawWrite;
 
     async function ensureWallet(){
-      if(!window.ethereum){ alert("Metamask 설치 필요"); throw new Error("no wallet"); }
+      if(!window.ethereum){
+        alert("Metamask 설치 필요");
+        throw new Error("no wallet");
+      }
       await window.ethereum.request({
         method:"wallet_addEthereumChain",
-        params:[{ chainId:"0xCC", rpcUrls:["https://opbnb-mainnet-rpc.bnbchain.org"], chainName:"opBNB",
-          nativeCurrency:{name:"BNB",symbol:"BNB",decimals:18}, blockExplorerUrls:["https://opbnbscan.com"] }]
+        params:[{
+          chainId:"0xCC",
+          rpcUrls:["https://opbnb-mainnet-rpc.bnbchain.org"],
+          chainName:"opBNB",
+          nativeCurrency:{name:"BNB",symbol:"BNB",decimals:18},
+          blockExplorerUrls:["https://opbnbscan.com"]
+        }]
       });
       userProvider = new ethers.providers.Web3Provider(window.ethereum,"any");
       await userProvider.send("eth_requestAccounts",[]);
@@ -257,29 +259,53 @@
     function parsePAWtoWei(v){ return ethers.utils.parseUnits(String(v??"").trim(), 18); }
     function imgGoods(id){ return `images/goods/${id}.png`; }
     function imgNFT(nid){ return `images/nft/${nid}.png`; }
-    function setShown(total,shown){ document.getElementById("totalGid").textContent=String(total); document.getElementById("shownCount").textContent=String(shown); }
+    function setShown(total,shown){
+      document.getElementById("totalGid").textContent=String(total);
+      document.getElementById("shownCount").textContent=String(shown);
+    }
     function showLoading(on){ document.getElementById("goods-loading").classList.toggle("d-none",!on); }
     function showEmpty(on){ document.getElementById("goods-empty").classList.toggle("d-none",!on); }
-    function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
-    function handleError(e){ let raw=e?.data?.message||e?.error?.message||e?.message||""; if(raw.includes("execution reverted:")) raw=raw.split("execution reverted:")[1]; const m=raw.match(/"([^"]+)"/); alert((m&&m[1])||raw.split("(")[0].trim()||"알 수 없는 오류"); console.error(e); }
+    function el(tag,cls,html){
+      const e=document.createElement(tag);
+      if(cls) e.className=cls;
+      if(html!==undefined) e.innerHTML=html;
+      return e;
+    }
+    function handleError(e){
+      let raw=e?.data?.message||e?.error?.message||e?.message||"";
+      if(raw.includes("execution reverted:")) raw=raw.split("execution reverted:")[1];
+      const m=raw.match(/"([^"]+)"/);
+      alert((m&&m[1])||raw.split("(")[0].trim()||"알 수 없는 오류");
+      console.error(e);
+    }
 
     /***********************
      *  Admin stats panel
      ***********************/
     async function refreshAdminStatsVisibility(){
       try{
-        if(!user){ document.getElementById("adminStats").classList.add("d-none"); return; }
+        if(!user){
+          document.getElementById("adminStats").classList.add("d-none");
+          return;
+        }
         const level = await goodsRead.staff(user);
         const isAdmin = Number(level) >= 5;
         document.getElementById("adminStats").classList.toggle("d-none", !isAdmin);
         if(isAdmin){
-          const [t,s,w,tax] = await Promise.all([goodsRead.total(), goodsRead.sum(), goodsRead.waa(), goodsRead.tax()]);
+          const [t,s,w,tax] = await Promise.all([
+            goodsRead.total(),
+            goodsRead.sum(),
+            goodsRead.waa(),
+            goodsRead.tax()
+          ]);
           document.getElementById("stTotal").textContent = `${fmtPAW(t)} PAW`;
           document.getElementById("stSum").textContent   = `${s}`;
           document.getElementById("stWaa").textContent   = `${fmtPAW(w)} PAW`;
           document.getElementById("stTax").textContent   = `${fmtPAW(tax)} PAW`;
         }
-      }catch(e){ console.warn("admin stats fail", e); }
+      }catch(e){
+        console.warn("admin stats fail", e);
+      }
     }
 
     /***********************
@@ -290,7 +316,13 @@
       const grid = document.getElementById("goods-grid"); grid.innerHTML="";
       let max=0, shown=0;
 
-      try{ max = await goodsRead.gid(); }catch(e){ handleError(e); showLoading(false); return; }
+      try{
+        max = await goodsRead.gid();
+      }catch(e){
+        handleError(e);
+        showLoading(false);
+        return;
+      }
 
       for(let i=0;i<Number(max);i++){
         try{
@@ -306,7 +338,9 @@
           const card = el("div","card goods-card h-100");
 
           const img = el("img","card-img-top");
-          img.src = imgGoods(gid); img.alt = name; img.onerror = ()=>{ img.src="images/goods/placeholder.png"; };
+          img.src = imgGoods(gid);
+          img.alt = name;
+          img.onerror = ()=>{ img.src="images/goods/placeholder.png"; };
 
           const body = el("div","card-body");
           body.appendChild(el("h6","card-title mb-2", name));
@@ -319,8 +353,15 @@
 
           const footer = el("div","card-footer d-flex justify-content-between align-items-center");
           const left = el("div","d-flex align-items-center gap-2");
-          const nftThumb = el("img"); nftThumb.src = imgNFT(nid); nftThumb.alt = `NFT #${nid}`; nftThumb.style.width="28px"; nftThumb.style.height="28px"; nftThumb.style.objectFit="cover"; nftThumb.onerror=()=>{nftThumb.src="images/nft/placeholder.png";}
-          left.appendChild(el("span","chip",`NFT #${nid}`)); left.appendChild(nftThumb);
+          const nftThumb = el("img");
+          nftThumb.src = imgNFT(nid);
+          nftThumb.alt = `NFT #${nid}`;
+          nftThumb.style.width="28px";
+          nftThumb.style.height="28px";
+          nftThumb.style.objectFit="cover";
+          nftThumb.onerror=()=>{nftThumb.src="images/nft/placeholder.png";};
+          left.appendChild(el("span","chip",`NFT #${nid}`));
+          left.appendChild(nftThumb);
           footer.appendChild(left);
 
           const btns = el("div","d-flex gap-2");
@@ -330,22 +371,27 @@
 
           // 관리자 도구(권한 5↑만 표시)
           const adminBtnWrap = el("div","");
-          adminBtnWrap.style.display = "none"; // 처음엔 숨김, connect 후 토글
+          adminBtnWrap.style.display = "none";
           adminBtnWrap.appendChild(makeAdminBtns(gid, {price, stock, name, nid}));
+
           footer.appendChild(btns);
           footer.appendChild(adminBtnWrap);
 
-          card.appendChild(img); card.appendChild(body); card.appendChild(footer);
-          col.appendChild(card); grid.appendChild(col);
+          card.appendChild(img);
+          card.appendChild(body);
+          card.appendChild(footer);
+          col.appendChild(card);
+          grid.appendChild(col);
           shown++;
 
-          // 연결 후 권한 판단해 토글
           if(user){
             goodsRead.staff(user).then(lv=>{
               if(Number(lv)>=5) adminBtnWrap.style.display = "block";
             }).catch(()=>{});
           }
-        }catch(e){ console.warn(`gs(${i})`, e); }
+        }catch(e){
+          console.warn(`gs(${i})`, e);
+        }
       }
 
       setShown(Number(max), shown);
@@ -356,35 +402,67 @@
     /***********************
      *  Buy flow
      ***********************/
-    async function onBuy(gid, priceWei){
-      try{
-        if(!signer) await ensureWallet();
-        // 레벨 체크(안내용)
-        try{
-          const lv = await bankRead.getlevel(user);
-          if(Number(lv) < 1) { alert("레벨 1 이상만 구매할 수 있습니다."); return; }
-        }catch{ /* bank 주소 미스 등은 구매 자체를 막진 않음 */ }
+async function onBuy(gid, priceWei){
+  try{
+    if(!signer) await ensureWallet();
 
-        // 잔고/어프로브(사전 체크)
-        const [bal, alw] = await Promise.all([ pawRead.balanceOf(user), pawRead.allowance(user, GOODS_ADDR) ]);
-        if(ethers.BigNumber.from(bal).lt(priceWei)){
-          alert("지갑의 PAW 잔고가 부족합니다.");
-          return;
-        }
-        if(ethers.BigNumber.from(alw).lt(priceWei)){
-          const tx1 = await pawWrite.approve(GOODS_ADDR, priceWei);
-          await tx1.wait();
-        }
-
-        const tx2 = await goodsWrite.buyGoods(gid);
-        await tx2.wait();
-        alert("구매 완료");
-        await loadGoods();
-        await refreshAdminStatsVisibility();
-      }catch(e){
-        handleError(e);
+    // 레벨 체크
+    try{
+      const lv = await bankRead.getlevel(user);
+      if(Number(lv) < 1) {
+        alert("레벨 1 이상만 구매할 수 있습니다.");
+        return;
       }
+    }catch(e){
+      console.warn("getlevel 실패(그래도 구매는 진행)", e);
     }
+
+    // 1차 잔고/어프로브 체크
+    let [bal, alw] = await Promise.all([
+      pawRead.balanceOf(user),
+      pawRead.allowance(user, GOODS_ADDR)
+    ]);
+
+    console.log("=== BUY DEBUG 1 ===");
+    console.log("balance(wei) =", bal.toString());
+    console.log("allowance(wei) =", alw.toString());
+    console.log("priceWei =", priceWei.toString());
+
+    if(ethers.BigNumber.from(bal).lt(priceWei)){
+      alert("지갑 PAW 잔고가 부족합니다.");
+      return;
+    }
+
+    // allowance 부족 → approve 실행
+    if(ethers.BigNumber.from(alw).lt(priceWei)){
+      console.log("*** allowance 부족 → approve 실행 ***");
+      const tx1 = await pawWrite.approve(GOODS_ADDR, priceWei);
+      console.log("approve tx hash =", tx1.hash);
+      await tx1.wait();
+      console.log("*** approve mined ***");
+
+      // ★ approve 후 allowance 재조회
+      alw = await pawRead.allowance(user, GOODS_ADDR);
+      console.log("=== BUY DEBUG 2 (after approve) ===");
+      console.log("allowance after approve(wei) =", alw.toString());
+    }
+
+    console.log("*** buyGoods 실행 ***");
+    const tx2 = await goodsWrite.buyGoods(gid);
+    console.log("buyGoods tx hash =", tx2.hash);
+    await tx2.wait();
+    console.log("*** buyGoods mined ***");
+
+    alert("구매 완료");
+    await loadGoods();
+    await refreshAdminStatsVisibility();
+
+  }catch(e){
+    console.error("=== BUY ERROR ===", e);
+    handleError(e);
+  }
+}
+
 
     /***********************
      *  Admin buttons on card
@@ -404,7 +482,9 @@
           if(v===null) return;
           const wei = parsePAWtoWei(v);
           const tx = await goodsWrite.setprice(gid, wei);
-          await tx.wait(); alert("가격 반영 완료"); loadGoods();
+          await tx.wait();
+          alert("가격 반영 완료");
+          loadGoods();
         }catch(e){ handleError(e); }
       });
 
@@ -414,7 +494,9 @@
           const v = prompt(`새 이름`, name || "");
           if(v===null) return;
           const tx = await goodsWrite.setname(gid, v.trim());
-          await tx.wait(); alert("이름 반영 완료"); loadGoods();
+          await tx.wait();
+          alert("이름 반영 완료");
+          loadGoods();
         }catch(e){ handleError(e); }
       });
 
@@ -424,7 +506,9 @@
           const v = prompt(`연결할 NFT nid`, String(nid));
           if(v===null) return;
           const tx = await goodsWrite.setnid(gid, Number(v));
-          await tx.wait(); alert("NID 반영 완료"); loadGoods();
+          await tx.wait();
+          alert("NID 반영 완료");
+          loadGoods();
         }catch(e){ handleError(e); }
       });
 
@@ -435,7 +519,7 @@
           if(v===null) return;
           const tx = await goodsWrite.setstock(gid, Number(v));
           await tx.wait();
-          alert("재고 반영 완료(컨트랙트 setstock 구현을 한번 더 확인하세요)");
+          alert("재고 반영 완료");
           loadGoods();
         }catch(e){ handleError(e); }
       });
@@ -446,6 +530,27 @@
       wrap.appendChild(bStock);
       return wrap;
     }
+
+    /***********************
+     *  Admin Withdraw 버튼
+     ***********************/
+    document.getElementById("btnWithdrawAdmin").addEventListener("click", async ()=>{
+      try{
+        if(!signer) await ensureWallet();
+        const lv = await goodsRead.staff(user);
+        if(Number(lv) < 5){
+          alert("관리자 등급(5 이상)만 출금 가능합니다.");
+          return;
+        }
+        if(!confirm("정산 출금을 실행하시겠습니까?")) return;
+        const tx = await goodsWrite.Withdraw();
+        await tx.wait();
+        alert("정산 출금 완료");
+        await refreshAdminStatsVisibility();
+      }catch(e){
+        handleError(e);
+      }
+    });
 
     /***********************
      *  Boot

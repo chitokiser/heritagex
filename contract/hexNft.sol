@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT  
-// hexNFT.sol
+// ver1.0
 pragma solidity >=0.7.0 <0.9.0;
 
 interface Ipaw {     
@@ -83,6 +83,13 @@ contract hexNFT {
     nfts[_nid].price = _price; 
     
 }
+
+    function nameSet(uint _nid,string memory _name) public  {  
+    require(nfts[_nid].owner == msg.sender, "No owner");  
+    nfts[_nid].name = _name; 
+    
+}
+
 
   function crateNFT(uint _price,string memory _name) public  {  
     require(staff[msg.sender] >= 5, "no staff");  

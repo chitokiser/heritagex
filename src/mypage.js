@@ -102,7 +102,7 @@
     el("Mylev2").innerText    = String(level);
     el("Exp").innerText       = String(exp);
     el("Expneeded").innerText = String(levelexp);
-    el("Mypoint").innerText   = String(depo);
+    el("Mypoint").innerText   = String(depo / 1e18);
 
     const pct = Math.max(0, Math.min(100, (Number(exp) / Math.max(1, Number(levelexp))) * 100));
     el("LevelBar").style.width = `${pct}%`;
